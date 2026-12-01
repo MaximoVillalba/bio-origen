@@ -66,7 +66,7 @@ export default function HomePage() {
                 <img
                   src={SITE_CONFIG.images.hero}
                   alt="Silvina Caparrós junto a los caballos en la naturaleza"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover object-[50%_18%]"
                 />
               ) : (
                 <>
@@ -256,6 +256,23 @@ export default function HomePage() {
               </p>
             </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
+              <div className="overflow-hidden rounded-[4px] border border-white/15 h-[260px]">
+                <img
+                  src="/images/encuentro-campo.jpg"
+                  alt="Encuentro presencial en el campo con caballos"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="overflow-hidden rounded-[4px] border border-white/15 h-[260px]">
+                <img
+                  src="/images/grupo-caballos.jpg"
+                  alt="Grupo participante en experiencia con caballos"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {CABALLOS_EXPERIENCES.map((exp) => (
                 <article
@@ -410,46 +427,30 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <article className="border border-dashed border-[#baa8bd] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <article className="border border-[#d8cadb] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
                 <span className="font-serif text-[3.2rem] leading-[0.75] text-[#a78bab]">
                   “
                 </span>
-                <h4 className="text-[1.35rem]">Constelación con Vincor</h4>
+                <h4 className="text-[1.35rem]">Experiencia presencial con caballos</h4>
                 <p className="text-[0.94rem] text-muted">
-                  Aquí se incorporará un testimonio real, con autorización de su
-                  autora o autor.
+                  Constelar con vos fue increíble. Es inexplicable cómo lográs que cada uno se libere y describís cada situación junto a los caballos. Es admirable la paciencia, el amor y el tiempo que te tomás con cada persona para ayudar a resolver lo que llevamos dentro. Fue una experiencia inolvidable; quedé 100% satisfecha y las expectativas se superaron por completo.
                 </p>
-                <small className="text-[#806d84] text-[0.74rem]">
-                  Nombre o iniciales, según autorización.
+                <small className="text-[#806d84] text-[0.74rem] font-semibold mt-auto">
+                  Participante de encuentro presencial
                 </small>
               </article>
 
-              <article className="border border-dashed border-[#baa8bd] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
+              <article className="border border-[#d8cadb] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
                 <span className="font-serif text-[3.2rem] leading-[0.75] text-[#a78bab]">
                   “
                 </span>
-                <h4 className="text-[1.35rem]">Vincor y caballos · Virtual</h4>
+                <h4 className="text-[1.35rem]">Acompañamiento a distancia</h4>
                 <p className="text-[0.94rem] text-muted">
-                  Espacio reservado para una experiencia compartida por una
-                  persona que haya participado.
+                  Conocí a Silvina en un momento muy difícil de baja autoestima y carencias. Me transmitió confianza y seguridad en su don para acompañar procesos de sanación. Decidí constelar y fue una experiencia única; seguí de su mano con rituales, oraciones del merecimiento y herramientas que me ayudaron a dar un giro de 180 grados en mi vida.
                 </p>
-                <small className="text-[#806d84] text-[0.74rem]">
-                  Nombre o iniciales, según autorización.
-                </small>
-              </article>
-
-              <article className="border border-dashed border-[#baa8bd] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
-                <span className="font-serif text-[3.2rem] leading-[0.75] text-[#a78bab]">
-                  “
-                </span>
-                <h4 className="text-[1.35rem]">Experiencia presencial</h4>
-                <p className="text-[0.94rem] text-muted">
-                  Aquí se publicará un relato auténtico de un encuentro
-                  acompañado por caballos.
-                </p>
-                <small className="text-[#806d84] text-[0.74rem]">
-                  Nombre o iniciales, según autorización.
+                <small className="text-[#806d84] text-[0.74rem] font-semibold mt-auto">
+                  Marianela Osorio · Caracas, Venezuela
                 </small>
               </article>
             </div>
@@ -568,3 +569,6 @@ export default function HomePage() {
     </>
   );
 }
+
+
+

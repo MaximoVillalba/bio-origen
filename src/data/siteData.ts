@@ -3,15 +3,15 @@
   author: "Silvina Caparrós",
   location: "San Rafael, Mendoza, Argentina",
   paymentLinks: {
-    comunidadMercadoPago: "", // Pegar link de suscripción de Mercado Pago
+    comunidadMercadoPago: "https://www.mercadopago.com.ar/checkout/v1/payment/redirect/ab6f33d9-d7eb-49a3-a1cd-9ea3b4e069a3/review/?source=link&router-request-id=8f8b3973-fd20-4781-9187-4a94ea0f5c9f&preference-id=479098928-7bbb467f-3d17-4edf-bd56-3039984643ac&p=942994aae3ddb4eaf52fb782f6e7f114", // Pegar link de suscripción de Mercado Pago
     comunidadPaypal: "",      // Pegar link de PayPal / Stripe USD
     grupoGratuitoWhatsapp: "", // Pegar link directo de invitación si existe
   },
   images: {
-    hero: "",           // Ej: "/images/hero-caballos.jpg"
+    hero: "/images/hero-silvina.jpg",           // Ej: "/images/hero-caballos.jpg"
     vincor: "",         // Ej: "/images/vincor.jpg"
-    vincorCaballos: "", // Ej: "/images/vincor-caballos.jpg"
-    sobreMi: "",        // Ej: "/images/silvina.jpg"
+    vincorCaballos: "/images/encuentro-campo.jpg", // Ej: "/images/vincor-caballos.jpg"
+    sobreMi: "/images/hero-silvina.jpg",        // Ej: "/images/silvina.jpg"
   },
 };
 
@@ -193,3 +193,4 @@ export const BIBLIOTECA_CATEGORIES: EbookItem[] = [
 ];
 
 export const DURATIONS = ["21 días", "33 días", "60 días", "66 días", "90 días"];
+
