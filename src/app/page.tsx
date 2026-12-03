@@ -266,9 +266,9 @@ export default function HomePage() {
               </div>
               <div className="overflow-hidden rounded-[4px] border border-white/15 h-[260px]">
                 <img
-                  src="/images/grupo-caballos.jpg"
+                  src="/images/grupo-caballos.jpg" style={{ objectPosition: "center 72%" }}
                   alt="Grupo participante en experiencia con caballos"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-[center_72%] object-[center_72%] object-top"
                 />
               </div>
             </div>
@@ -598,6 +598,9 @@ export default function HomePage() {
     </>
   );
 }
+
+
+
 
 
 

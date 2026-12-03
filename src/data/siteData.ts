@@ -11,8 +11,8 @@
   },
   images: {
     hero: "/images/hero-silvina.jpg",           // Ej: "/images/hero-caballos.jpg"
-    vincor: "",         // Ej: "/images/vincor.jpg"
-    vincorCaballos: "/images/encuentro-campo.jpg", // Ej: "/images/vincor-caballos.jpg"
+    vincor: "/images/vincor.jpg",         // Ej: "/images/vincor.jpg"
+    vincorCaballos: "/images/vincor-caballos.jpg", // Ej: "/images/vincor-caballos.jpg"
     sobreMi: "/images/silvina-perfil.jpg",        // Ej: "/images/silvina.jpg"
   },
 };
@@ -196,6 +196,8 @@ export const BIBLIOTECA_CATEGORIES: EbookItem[] = [
 ];
 
 export const DURATIONS = ["21 días", "62 días", "90 días"];
+
+
 
 
 
