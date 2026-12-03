@@ -3,15 +3,17 @@
   author: "Silvina Caparrós",
   location: "San Rafael, Mendoza, Argentina",
   paymentLinks: {
-    comunidadMercadoPago: "https://www.mercadopago.com.ar/checkout/v1/payment/redirect/ab6f33d9-d7eb-49a3-a1cd-9ea3b4e069a3/review/?source=link&router-request-id=8f8b3973-fd20-4781-9187-4a94ea0f5c9f&preference-id=479098928-7bbb467f-3d17-4edf-bd56-3039984643ac&p=942994aae3ddb4eaf52fb782f6e7f114", // Pegar link de suscripción de Mercado Pago
-    comunidadPaypal: "",      // Pegar link de PayPal / Stripe USD
+    comunidadMercadoPago: "https://mpago.la/2sBRy9t", // Pegar link de suscripción de Mercado Pago
+    comunidadPaypal: "https://www.paypal.com/ncp/payment/FRVDKFN2852HL",      // Pegar link de PayPal USD 5
+    membresiaMercadoPago: "https://mpago.la/2SF5zMz", // Pegar link de Mercado Pago ($30.000 ARS)
+    membresiaPaypal: "https://www.paypal.com/ncp/payment/U7Y64MQR59AH2",      // Pegar link de PayPal USD 40      // Pegar link de PayPal / Stripe USD
     grupoGratuitoWhatsapp: "", // Pegar link directo de invitación si existe
   },
   images: {
     hero: "/images/hero-silvina.jpg",           // Ej: "/images/hero-caballos.jpg"
     vincor: "",         // Ej: "/images/vincor.jpg"
     vincorCaballos: "/images/encuentro-campo.jpg", // Ej: "/images/vincor-caballos.jpg"
-    sobreMi: "/images/hero-silvina.jpg",        // Ej: "/images/silvina.jpg"
+    sobreMi: "/images/silvina-perfil.jpg",        // Ej: "/images/silvina.jpg"
   },
 };
 
@@ -50,7 +52,7 @@ export const COMUNIDADES = [
     description:
       "Un lugar de pertenencia donde compartimos reflexiones, audios, herramientas y ejercicios de autoconocimiento para incorporar a la vida cotidiana.",
     price: "$5.000 ARS / USD 5",
-    meta: "Por mes · Lanzamiento: 7 de diciembre de 2026",
+    meta: "Suscripción mensual",
     cta: "Quiero ser parte",
     variant: "sage" as const,
     actionType: "modal-comunidad" as const,
@@ -64,11 +66,11 @@ export const COMUNIDADES = [
     title: "Membresía BIO ORIGEN",
     description:
       "Un espacio de acompañamiento y profundización con encuentros grupales, meditaciones guiadas, trabajos vivenciales y propuestas de integración.",
-    price: "Volvemos en febrero",
-    meta: "Febrero de 2027 · Consultá modalidad y arancel",
-    cta: "Quiero recibir información",
+    price: "$30.000 ARS / USD 40",
+    meta: "Suscripción mensual",
+    cta: "Suscribirme",
     variant: "lav" as const,
-    actionType: "whatsapp" as const,
+    actionType: "modal-membresia" as const,
     whatsappMessage:
       "Hola Silvina, me gustaría recibir información sobre la Membresía BIO ORIGEN que comienza en febrero.",
   },
@@ -144,54 +146,69 @@ export interface EbookItem {
   description: string;
   duration: string;
   price: string;
+  coverImage?: string;
   paymentLink?: string;
+  mercadoPagoLink?: string;
+  paypalLink?: string;
 }
 
 export const BIBLIOTECA_CATEGORIES: EbookItem[] = [
   {
-    id: "sanacion-mama",
-    title: "Sanación de mamá",
-    description: "Historia materna, vínculos y ejercicios de reflexión.",
+    id: "la-fuerza-de-mama",
+    title: "Tomar la fuerza de mamá",
+    description: "Cuidado, límites y seguridad interior. Autonomía y elección.",
     duration: "21 días",
-    price: "Consultar arancel",
+    price: "Pago online disponible",
+    coverImage: "/images/ebook-fuerza-mama.jpg",
+    mercadoPagoLink: "https://mpago.la/11rFXzu",
+    paypalLink: "https://www.paypal.com/ncp/payment/P88QHYF7SDM4N",
   },
   {
-    id: "sanacion-papa",
-    title: "Sanación de papá",
-    description: "Historia paterna, seguridad y lugar en la vida.",
+    id: "la-fuerza-de-papa",
+    title: "Tomar la fuerza de papá",
+    description: "Dinero, límites y seguridad interior. Dirección, protección y sostén.",
     duration: "21 días",
-    price: "Consultar arancel",
+    price: "Pago online disponible",
+    coverImage: "/images/ebook-fuerza-papa.jpg",
+    mercadoPagoLink: "https://mpago.la/25ChA9D",
+    paypalLink: "https://www.paypal.com/ncp/payment/9VA9JJEZSZ4KA",
   },
   {
-    id: "manifestacion",
-    title: "Manifestación consciente",
-    description: "Intenciones, hábitos y nuevas posibilidades.",
-    duration: "33 días",
-    price: "Consultar arancel",
+    id: "62-dias-abundancia",
+    title: "62 días de abundancia",
+    description: "Intenciones, hábitos y apertura a nuevas posibilidades.",
+    duration: "62 días",
+    price: "Pago online disponible",
+    coverImage: "/images/ebook-62-dias.jpg",
+    mercadoPagoLink: "https://mpago.la/1fPSE3V",
+    paypalLink: "https://www.paypal.com/ncp/payment/YV9DXXUCJJPYG",
   },
   {
-    id: "amor-propio",
-    title: "Amor propio y merecimiento",
-    description: "Ejercicios, cartas y prácticas de reflexión personal.",
-    duration: "60 días",
-    price: "Consultar arancel",
-  },
-  {
-    id: "linaje",
-    title: "Linaje y árbol familiar",
-    description: "Materiales para explorar tu historia transgeneracional.",
-    duration: "66 días",
-    price: "Consultar arancel",
-  },
-  {
-    id: "meditaciones",
-    title: "Meditaciones y rituales",
-    description: "Recursos para tus espacios de introspección.",
+    id: "90-dias",
+    title: "90 días hacia la abundancia",
+    description: "Transforma tu energía en 90 días. Recorrido profundo de introspección y expansión.",
     duration: "90 días",
-    price: "Consultar arancel",
+    price: "Pago online disponible",
+    coverImage: "/images/ebook-90-dias.jpg",
+    mercadoPagoLink: "https://mpago.la/23AmLa7",
+    paypalLink: "https://www.paypal.com/ncp/payment/JZNH4WGXEJUHE",
   },
 ];
 
-export const DURATIONS = ["21 días", "33 días", "60 días", "66 días", "90 días"];
+export const DURATIONS = ["21 días", "62 días", "90 días"];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 

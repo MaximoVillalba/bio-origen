@@ -139,10 +139,10 @@ export default function HomePage() {
                       <div className="text-[0.8rem] text-muted">{item.meta}</div>
                     )}
 
-                    {item.actionType === "modal-comunidad" ? (
+                    {(item.actionType === "modal-comunidad" || item.actionType === "modal-membresia") ? (
                       <button
                         type="button"
-                        onClick={() => setModal({ type: "comunidad" })}
+                        onClick={() => setModal({ type: item.actionType === "modal-membresia" ? "membresia" : "comunidad" })}
                         className="mt-auto inline-flex items-center justify-center border border-gold bg-gold hover:bg-gold-dark text-white rounded-[3px] px-4 py-3 text-[0.86rem] font-semibold transition-colors cursor-pointer"
                       >
                         {item.cta}
@@ -328,27 +328,21 @@ export default function HomePage() {
               <div className="flex justify-center items-center gap-3 min-h-[230px] bg-[#eae0ce] rounded-[3px] p-5">
                 <div className="h-[160px] w-[105px] shadow-[6px_8px_0_#b7a78770] bg-cream border border-[#b99f68] p-3 flex flex-col items-center justify-center text-center -rotate-6 text-[#8d743e] font-serif text-base leading-tight">
                   <TreeLogo className="w-6 h-6 mb-2" />
-                  Sanación
-                  <br />
-                  de mamá
+                  Tomar la fuerza<br />de mamá
                   <small className="font-sans text-[0.5rem] tracking-[0.1em] mt-3">
                     BIO ORIGEN
                   </small>
                 </div>
                 <div className="h-[160px] w-[105px] shadow-[6px_8px_0_#b7a78770] bg-[#dce3d4] border border-[#b99f68] p-3 flex flex-col items-center justify-center text-center rotate-3 -translate-y-2 text-green font-serif text-base leading-tight">
                   <TreeLogo className="w-6 h-6 mb-2" />
-                  Sanación
-                  <br />
-                  de papá
+                  Tomar la fuerza<br />de papá
                   <small className="font-sans text-[0.5rem] tracking-[0.1em] mt-3">
                     BIO ORIGEN
                   </small>
                 </div>
                 <div className="h-[160px] w-[105px] shadow-[6px_8px_0_#b7a78770] bg-[#e8dce9] border border-[#b99f68] p-3 flex flex-col items-center justify-center text-center rotate-6 text-violet font-serif text-base leading-tight">
                   <TreeLogo className="w-6 h-6 mb-2" />
-                  Manifestación
-                  <br />
-                  consciente
+                  62 días de<br />abundancia
                   <small className="font-sans text-[0.5rem] tracking-[0.1em] mt-3">
                     BIO ORIGEN
                   </small>
@@ -356,27 +350,49 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {BIBLIOTECA_CATEGORIES.map((ebook) => (
                 <article
                   key={ebook.id}
                   onClick={() => setModal({ type: "ebook", ebook })}
-                  className="border border-line p-5 bg-paper hover:border-gold transition-colors rounded-[3px] cursor-pointer flex flex-col justify-between gap-3"
+                  className="border border-line p-4 sm:p-5 bg-paper hover:border-gold transition-colors rounded-[3px] cursor-pointer flex gap-4 items-stretch group"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <h4 className="text-[1.3rem]">{ebook.title}</h4>
-                      <span className="text-[0.7rem] px-2 py-0.5 bg-[#f7f0e2] border border-[#d1bf96] text-[#846a36] rounded-[2px] whitespace-nowrap">
-                        {ebook.duration}
-                      </span>
-                    </div>
-                    <p className="text-[0.86rem] text-muted">
-                      {ebook.description}
-                    </p>
+                  <div className="w-24 sm:w-28 shrink-0 aspect-[2/3] rounded-[2px] overflow-hidden border border-[#d1bf96] bg-[#f7f0e2] shadow-sm">
+                    {ebook.coverImage ? (
+                      <img
+                        src={ebook.coverImage}
+                        alt={ebook.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="w-full h-full p-2.5 flex flex-col items-center justify-center text-center text-ink font-serif text-xs leading-snug">
+                        <TreeLogo className="w-5 h-5 mb-1.5 text-gold" />
+                        <span>{ebook.title}</span>
+                        <small className="font-sans text-[0.45rem] tracking-[0.12em] uppercase text-muted mt-2">
+                          BIO ORIGEN
+                        </small>
+                      </div>
+                    )}
                   </div>
-                  <span className="text-xs font-semibold text-gold">
-                    Ver detalle y solicitar →
-                  </span>
+
+                  <div className="flex flex-col justify-between gap-3 flex-1 min-w-0">
+                    <div>
+                      <div className="flex items-start justify-between gap-2 mb-1.5">
+                        <h4 className="text-[1.25rem] leading-tight">{ebook.title}</h4>
+                        <span className="text-[0.7rem] px-2 py-0.5 bg-[#f7f0e2] border border-[#d1bf96] text-[#846a36] rounded-[2px] whitespace-nowrap shrink-0">
+                          {ebook.duration}
+                        </span>
+                      </div>
+                      <p className="text-[0.86rem] text-muted">
+                        {ebook.description}
+                      </p>
+                    </div>
+                    <span className="text-xs font-semibold text-gold">
+                      {ebook.mercadoPagoLink || ebook.paypalLink
+                        ? "Ver detalle y adquirir →"
+                        : "Ver detalle y solicitar →"}
+                    </span>
+                  </div>
                 </article>
               ))}
             </div>
@@ -558,9 +574,22 @@ export default function HomePage() {
       </main>
 
       <footer className="py-7 border-t border-line text-[0.8rem]">
-        <div className="max-w-[1160px] mx-auto px-5 md:px-8 flex flex-wrap justify-between gap-3">
-          <span>© BIO ORIGEN · Silvina Caparrós</span>
-          <span>Volver a tu origen es volver a vos.</span>
+        <div className="max-w-[1160px] mx-auto px-5 md:px-8 flex flex-col gap-3">
+          <div className="flex flex-wrap justify-between gap-3">
+            <span>© BIO ORIGEN · Silvina Caparrós</span>
+            <span>Volver a tu origen es volver a vos.</span>
+          </div>
+          <div className="pt-2 border-t border-line/60 text-center text-[0.72rem] text-[#756e60]">
+            Diseño y desarrollo web por{" "}
+            <a
+              href="https://github.com/MaximoVillalba"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-gold/60 hover:text-[#786234] transition-colors"
+            >
+              Maximo Villalba
+            </a>
+          </div>
         </div>
       </footer>
 
@@ -569,6 +598,17 @@ export default function HomePage() {
     </>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
