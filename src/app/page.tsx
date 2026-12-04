@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import {
@@ -186,72 +186,54 @@ export default function HomePage() {
               </p>
             </div>
 
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-              <article className="border border-[#d8cadb] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
-                <span className="font-serif text-[3.2rem] leading-[0.75] text-[#a78bab]">
-                  “
-                </span>
-                <h4 className="text-[1.35rem]">Experiencia presencial con caballos</h4>
-                <div className="text-[0.94rem] text-muted space-y-2.5">
-                  <p>
-                    Hola Sil! Perdón que no mandé antes el mensaje. Constelar con vos fue increíble! Lo dije ahí en el lugar: es algo inexplicable de expresar con palabras cómo lográs que cada uno de nosotros se libere y lográs describir cada situación en los caballos.
-                  </p>
-                  <p>
-                    Es una locura la paciencia, el amor y el tiempo que te tomás con cada persona y cómo ayudás a que no quede nada sin resolver en el interior de nosotros!
-                  </p>
-                  <p>
-                    Fue una experiencia para mí inolvidable, lo voy a volver a hacer para tratar otros temas, pero quedé 100% satisfecha! Antes de iniciar vos aclarás que nadie tenga expectativas de nada pero yo creo que esas expectativas se superan. Muchas gracias.
-                  </p>
-                </div>
-                <small className="text-[#806d84] text-[0.74rem] font-semibold mt-auto pt-2">
-                  Participante de encuentro presencial
-                </small>
-              </article>
-
-              <article className="border border-[#d8cadb] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
-                <span className="font-serif text-[3.2rem] leading-[0.75] text-[#a78bab]">
-                  “
-                </span>
-                <h4 className="text-[1.35rem]">Acompañamiento a distancia</h4>
-                <div className="text-[0.94rem] text-muted space-y-2.5">
-                  <p>
-                    Buen día, mi nombre es Marianela Osorio, vivo en Caracas, Venezuela. Conocí a Silvia en un momento de mi vida bastante difícil: baja autoestima, depresión y muchas carencias. La comencé a escuchar seguido, me transmitió confianza y seguridad en su don de ayudar a las personas que van a ella buscando herramientas para sanar.
-                  </p>
-                  <p>
-                    Luego de varias semanas tomé la decisión de constelar, tenía mucha curiosidad y la expectativa de qué me iba a suceder. Fue una experiencia única: reviví una experiencia muy triste en mi infancia, el abandono emocional por parte de mis padres en la escuela.
-                  </p>
-                  <p>
-                    He seguido de la mano con Silvia y ella me ha dado herramientas, rituales, baños, oraciones del merecimiento y mucho más. También me leí el tarot, ¡fue maravilloso! ¡Sigo adelante y mi vida ha dado un giro de 100 grados! Gracias Silvia. Abrazos desde la distancia.
-                  </p>
-                </div>
-                <small className="text-[#806d84] text-[0.74rem] font-semibold mt-auto pt-2">
-                  Marianela Osorio · Caracas, Venezuela
-                </small>
-              </article>
-
-              <article className="border border-[#d8cadb] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
-                <span className="font-serif text-[3.2rem] leading-[0.75] text-[#a78bab]">
-                  “
-                </span>
-                <h4 className="text-[1.35rem]">Proceso de sanación en Membresía Origen</h4>
-                <div className="text-[0.94rem] text-muted space-y-2.5">
-                  <p>
-                    Hoy quiero compartir mi proceso de sanación en la Membresía Origen. Ingresé sin entender demasiado, sin saber si iba a poder acomodar y trabajar mis cuestiones personales. Pero, poco a poco, con cada meditación y cada constelación, fui logrando cambios muy grandes en muy poco tiempo.
-                  </p>
-                  <p>
-                    Llevo 5 meses en el grupo y ha sido un proceso de mucha movilización, incluso dentro de mi propio grupo familiar. Aprendí a poner límites, a devolver cargas y responsabilidades que no me correspondían y a recuperar mi lugar. Todavía sigo trabajando en mí, porque sé que sanar es un camino que continúa.
-                  </p>
-                  <p>
-                    Sanar el vínculo con papá y mamá me ayudó muchísimo. Fue un trabajo intenso, profundo y transformador. Solo tengo palabras de agradecimiento para vos, Silvi, por tu tiempo, tu dedicación y por acompañarnos para que cada una de nosotras pueda sanar sus heridas y recuperar su lugar en la vida cotidiana.
-                  </p>
-                  <p>
-                    En mi caso, algo muy importante: ¡que se respete el lugar de la mujer! Te quiero, mi querida Silvi. Gracias, gracias, gracias.
-                  </p>
-                </div>
-                <small className="text-[#806d84] text-[0.74rem] font-semibold mt-auto pt-2">
-                  Con cariño, Pame · Membresía Origen
-                </small>
-              </article>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {VIRTUAL_SERVICES.map((srv) => {
+                const imgSrc = SITE_CONFIG.images[srv.imageKey];
+                return (
+                  <article
+                    key={srv.id}
+                    className="border border-line bg-paper rounded-[4px] overflow-hidden flex flex-col"
+                  >
+                    <div className="h-[210px] w-full relative overflow-hidden bg-[#e7e9dd]">
+                      {imgSrc ? (
+                        <img
+                          src={imgSrc}
+                          alt={srv.title}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <>
+                          <FiguresIllustration
+                            withHorse={srv.imageKey === "vincorCaballos"}
+                          />
+                          <span className="absolute bottom-2 left-2 text-[0.64rem] bg-paper/85 px-2 py-1 text-[#665e4d] rounded-[2px]">
+                            Referencia visual · Fotografía próxima
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <div className="p-6 flex-1 flex flex-col items-start gap-3">
+                      <div className="text-[0.69rem] tracking-[0.1em] uppercase font-bold text-green">
+                        {srv.tag}
+                      </div>
+                      <h3 className="text-[1.75rem] tracking-[-0.025em]">
+                        {srv.title}
+                      </h3>
+                      <p className="text-[0.94rem] text-muted">
+                        {srv.description}
+                      </p>
+                      <a
+                        href={getWhatsAppUrl(srv.whatsappMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-auto inline-flex items-center justify-center border border-gold bg-transparent hover:bg-[#eee5d1] text-[#786234] rounded-[3px] px-4 py-3 text-[0.86rem] font-semibold transition-colors"
+                      >
+                        {srv.cta}
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -461,7 +443,7 @@ export default function HomePage() {
               </p>
             </div>
 
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
               <article className="border border-[#d8cadb] bg-[#faf6fa] p-7 rounded-[4px] flex flex-col gap-3">
                 <span className="font-serif text-[3.2rem] leading-[0.75] text-[#a78bab]">
                   “
@@ -656,10 +638,6 @@ export default function HomePage() {
     </>
   );
 }
-
-
-
-
 
 
 
